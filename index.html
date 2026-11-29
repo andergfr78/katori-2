@@ -1,27 +1,666 @@
 <!DOCTYPE html>
-<html lang="en_US"><head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>Katori Titanium Cutting Board</title> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"> <style> /* ――― RESET & BASE ――― */ *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; } html, body { height: 100%; overflow: hidden; background: #0a0a0f; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; } /* Inter via fallback – we load it via @import in the head alternative */ @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap'); /* ――― PAGE WRAPPER (fixed-height fold) ――― */ .fp-page { height: 100dvh; width: 100%; display: flex; flex-direction: column; background: #0a0a0f; color: #e8e8f0; overflow: hidden; position: relative; } /* ――― TOP BAR (timer + limited) ――― */ .top-bar { flex-shrink: 0; background: #12121c; border-bottom: 1px solid rgba(200, 168, 78, 0.15); padding: 0.45rem 1.5rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem; flex-wrap: wrap; min-height: 52px; } .top-bar .label { font-weight: 600; font-size: 0.85rem; letter-spacing: 0.6px; text-transform: uppercase; color: #c8a84e; } .top-bar .label i { margin-right: 6px; } .top-bar .countdown-wrap { display: flex; align-items: center; gap: 0.4rem; background: rgba(200, 168, 78, 0.08); padding: 0.2rem 1rem 0.2rem 0.8rem; border-radius: 40px; border: 1px solid rgba(200, 168, 78, 0.2); } .top-bar .countdown-wrap i { color: #c8a84e; font-size: 0.9rem; } #countdown { font-weight: 700; font-size: 1.3rem; letter-spacing: 2px; color: #f5e9c7; font-variant-numeric: tabular-nums; min-width: 4.6rem; text-align: center; } .top-bar .badge-urgent { background: #c8a84e; color: #0a0a0f; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; padding: 0.2rem 0.7rem; border-radius: 40px; letter-spacing: 0.5px; } /* ――― MAIN CONTENT (takes remaining height) ――― */ .main-content { flex: 1; display: flex; min-height: 0; /* important for flex children */; } /* ――― LEFT COLUMN (product image) ――― */ .left-col { width: 55%; display: flex; align-items: center; justify-content: center; padding: 1.2rem 1.5rem 1.2rem 1.5rem; background: radial-gradient(ellipse at 45% 50%, #12121c 0%, #0a0a0f 80%); position: relative; } .left-col .img-wrap { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; } .left-col .img-wrap img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(200, 168, 78, 0.08); transition: transform 0.3s ease; } /* subtle shine overlay (optional) */ .left-col::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 30% 20%, rgba(200, 168, 78, 0.03) 0%, transparent 70%); pointer-events: none; } /* ――― RIGHT COLUMN (copy + cta) ――― */ .right-col { width: 45%; display: flex; flex-direction: column; justify-content: center; padding: 1.8rem 2.5rem 1.8rem 1.2rem; position: relative; z-index: 2; } .right-col .headline { font-weight: 700; font-size: clamp(1.6rem, 2.8vw, 2.4rem); line-height: 1.15; color: #f0ecf5; margin-bottom: 0.65rem; letter-spacing: -0.02em; } .right-col .headline span { color: #c8a84e; } .right-col .subheadline { font-size: clamp(0.9rem, 1.2vw, 1.08rem); color: #b0b0c5; line-height: 1.5; margin-bottom: 1.1rem; max-width: 95%; font-weight: 400; } .right-col .benefits { list-style: none; padding: 0; margin: 0 0 1.2rem 0; } .right-col .benefits li { display: flex; align-items: flex-start; gap: 0.7rem; font-size: clamp(0.85rem, 1.05vw, 0.98rem); color: #d0d0e0; line-height: 1.4; margin-bottom: 0.55rem; } .right-col .benefits li i { color: #c8a84e; font-size: 0.85rem; margin-top: 0.2rem; min-width: 1.1rem; } .right-col .benefits li strong { color: #f0ecf5; font-weight: 600; } /* price row */ .price-row { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; flex-wrap: wrap; } .price-row .price { font-weight: 700; font-size: 2rem; color: #f5e9c7; letter-spacing: -0.01em; } .price-row .price-badge { background: rgba(200, 168, 78, 0.15); color: #c8a84e; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; padding: 0.2rem 0.7rem; border-radius: 40px; border: 1px solid rgba(200, 168, 78, 0.25); letter-spacing: 0.4px; } /* CTA */ .cta-wrap { margin-bottom: 0.9rem; } .cta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; background: linear-gradient(135deg, #c8a84e 0%, #b8923e 100%); color: #0a0a0f; font-weight: 700; font-size: 1.15rem; padding: 0.8rem 2.4rem; border: none; border-radius: 60px; text-decoration: none; transition: all 0.25s ease; box-shadow: 0 8px 28px rgba(200, 168, 78, 0.25); letter-spacing: 0.3px; min-width: 220px; } .cta-btn:hover { transform: scale(1.03); background: linear-gradient(135deg, #d4b45a 0%, #c8a84e 100%); box-shadow: 0 12px 36px rgba(200, 168, 78, 0.35); color: #0a0a0f; } .cta-btn i { font-size: 1rem; } /* trust row */ .trust-row { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; } .trust-row .guarantee-badge { width: 60px; height: auto; opacity: 0.92; transition: opacity 0.2s; } .trust-row .guarantee-badge:hover { opacity: 1; } .trust-row .trust-text { font-size: 0.78rem; color: #9090a8; line-height: 1.3; } .trust-row .trust-text strong { color: #c8a84e; font-weight: 600; } .trust-row .trust-text i { color: #c8a84e; margin-right: 4px; } /* ――― RESPONSIVE: tablet & desktop fine, at <992px release scroll ――― */ /* Large tablets in landscape might still fit; the breakpoint at 991.98 is safe */ @media (max-width: 991.98px) { html, body { height: auto; overflow-y: auto; } .fp-page { height: auto; min-height: 100dvh; overflow-y: auto; } .main-content { flex-direction: column; } .left-col { width: 100%; height: auto; padding: 1.5rem 1.5rem 0.5rem 1.5rem; min-height: 300px; max-height: 50vh; } .left-col .img-wrap img { max-height: 100%; width: auto; } .right-col { width: 100%; padding: 1.2rem 1.8rem 2rem 1.8rem; align-items: center; text-align: center; } .right-col .subheadline { max-width: 100%; } .right-col .benefits li { justify-content: center; text-align: left; max-width: 480px; margin-left: auto; margin-right: auto; } .price-row { justify-content: center; } .cta-wrap { text-align: center; } .trust-row { justify-content: center; text-align: center; } .top-bar { padding: 0.4rem 1rem; min-height: 48px; gap: 0.5rem; } .top-bar .label { font-size: 0.75rem; } #countdown { font-size: 1.1rem; } .top-bar .badge-urgent { font-size: 0.6rem; } } /* small phone tweaks */ @media (max-width: 480px) { .top-bar .label span.extra-text { display: none; } .right-col { padding: 0.8rem 1.2rem 1.5rem 1.2rem; } .right-col .headline { font-size: 1.3rem; } .right-col .subheadline { font-size: 0.85rem; } .right-col .benefits li { font-size: 0.8rem; } .price-row .price { font-size: 1.6rem; } .cta-btn { font-size: 1rem; padding: 0.7rem 1.8rem; min-width: 180px; width: 100%; max-width: 320px; } .trust-row .guarantee-badge { width: 48px; } .left-col { min-height: 220px; max-height: 38vh; padding: 1rem 1rem 0.2rem 1rem; } .top-bar .countdown-wrap { padding: 0.1rem 0.7rem 0.1rem 0.5rem; } #countdown { font-size: 1rem; min-width: 3.8rem; } } /* tall desktops: keep single-fold */ @media (min-width: 992px) and (max-height: 700px) { .right-col { padding: 1rem 1.8rem 1rem 1rem; } .right-col .headline { font-size: 1.5rem; margin-bottom: 0.4rem; } .right-col .subheadline { font-size: 0.85rem; margin-bottom: 0.6rem; } .right-col .benefits li { font-size: 0.82rem; margin-bottom: 0.3rem; } .price-row .price { font-size: 1.5rem; } .cta-btn { font-size: 0.95rem; padding: 0.6rem 1.8rem; min-width: 180px; } .trust-row .guarantee-badge { width: 48px; } .left-col { padding: 0.8rem 1rem; } .top-bar { min-height: 42px; padding: 0.3rem 1.2rem; } #countdown { font-size: 1.1rem; } } @media (min-width: 992px) and (min-height: 1080px) { .right-col .headline { font-size: 2.8rem; } .right-col .subheadline { font-size: 1.2rem; } .right-col .benefits li { font-size: 1.05rem; } .price-row .price { font-size: 2.4rem; } .cta-btn { font-size: 1.3rem; padding: 0.95rem 3rem; } .trust-row .guarantee-badge { width: 72px; } } /* extra safety: never hide content */ .fp-page, .main-content, .left-col, .right-col { visibility: visible !important; } </style><script src="https://flow-tracking-cdn-production.up.railway.app/v2/tracker.js?v=2.6.1" async=""></script><style id="flowpages-editor-preview-chrome">html.flowpages-editor-preview #country-popup-modern,
-html.flowpages-editor-preview #cookie-popup-modern,
-html.flowpages-editor-preview #captcha-popup-modern,
-html.flowpages-editor-preview #age-verification-popup-modern,
-html.flowpages-editor-preview .popup-overlay,
-html.flowpages-editor-preview .gender-popup-overlay,
-html.flowpages-editor-preview #genderPopup,
-html.flowpages-editor-preview .discount-overlay-fullscreen,
-html.flowpages-editor-preview #discount-overlay,
-html.flowpages-editor-preview #page-blocker,
-html.flowpages-editor-preview .age-popup-overlay-modern,
-html.flowpages-editor-preview #overlay {
-  background: rgba(0, 0, 0, 0.12) !important;
-}</style>
-<!-- FLOWPAGES_TRACKING -->
-<!-- Flow Tracking: Katori Titanium Cutting Board -->
-<script src="https://flow-tracking-cdn-production.up.railway.app/v2/loader.js"
-        data-track="cefc984b-0abf-47a1-b5fc-0d3aee129f27"
-        data-endpoint="https://api.flowtrackingtool.com"
-        data-cdn-base="https://flow-tracking-cdn-production.up.railway.app"
-        data-api-base="https://api.flowtrackingtool.com"
-        data-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0cmFja0lkIjoiY2VmYzk4NGItMGFiZi00N2ExLWI1ZmMtMGQzYWVlMTI5ZjI3IiwiYXVkIjoiZmxvd3RyazplbWJlZCIsImlzcyI6ImZsb3d0cmsiLCJraWQiOiIwNjIzMjRkNWJkYTJlNzkyIiwiaWF0IjoxNzk1ODcyNDU5LCJleHAiOjE4Mjc0MDg0NTl9.U8G5YcGhVjGGHJ-xJJ3SJ8aXZqRTMtEc3MeB3TW0PB8"
-        async crossorigin="anonymous"></script>
-<!-- /FLOWPAGES_TRACKING -->
-</head><body class=""> <div class="fp-page"> <!-- TOP BAR --> <div class="top-bar"> <span class="label"><i class="fas fa-bolt"></i> Limited Time Offer</span> <div class="countdown-wrap"> <i class="far fa-clock"></i> <span id="countdown">14:27</span> </div> <span class="badge-urgent">Act Now</span> <span class="label" style="font-weight:400;color:#9090a8;font-size:0.75rem;text-transform:none;letter-spacing:0;"> <span class="extra-text">&nbsp;·&nbsp; while supplies last</span> </span> </div> <!-- MAIN CONTENT --> <div class="main-content"> <!-- LEFT: Product image --> <div class="left-col"> <div class="img-wrap"> <img src="https://images.flowpagestool.com/Z2V0LWthdG9yaS5jb20=/img/SGVyb18xX1RpdGFuaXVtLUN1dHRpbmctQm9hcmQuanBn-h_960.jpg" alt="Katori Titanium Cutting Board with fresh produce" width="960" height="960" loading="eager" decoding="async"> </div> </div> <!-- RIGHT: Copy + CTA --> <div class="right-col"> <h1 class="headline"> The Cutting Board That <span>Stays Clean</span>. Permanently. </h1> <p class="subheadline"> Non-porous titanium resists bacteria, odors, stains, and microplastics — while preserving your knife's sharpness. </p> <ul class="benefits"> <li> <i class="fas fa-check-circle"></i> <span><strong>Antibacterial &amp; Non-Porous</strong> — No bacteria, odors, or microplastics. Hygiene you can trust.</span> </li> <li> <i class="fas fa-check-circle"></i> <span><strong>Knife-Friendly Surface</strong> — Preserves blade sharpness longer than wood or plastic. Your knives will thank you.</span> </li> <li> <i class="fas fa-check-circle"></i> <span><strong>Dual-Sided Design</strong> — Separate raw and cooked food to prevent cross-contamination. Built-in juice groove included.</span> </li> </ul> <div class="price-row"> <span class="price">$45.75</span> <span class="price-badge">Limited Time</span> </div> <div class="cta-wrap"> <a href="https://www.earthwolftrack.com/32Z9NG21/246TQZQT/" target="_self" class="cta-btn"> <i class="fas fa-shopping-cart"></i> Claim Your Board </a> </div> <div class="trust-row"> <img src="https://images.flowpagestool.com/static/guarantee/en/30d.png" alt="30-Day Money Back Guarantee" class="guarantee-badge" width="60" height="auto" loading="lazy"> <span class="trust-text"> <i class="fas fa-shield-alt"></i> <strong>30-Day Risk-Free</strong> · Full refund if not satisfied<br> <i class="fas fa-globe-americas"></i> Free worldwide shipping included </span> </div> </div><!-- /right-col --> </div><!-- /main-content --> </div><!-- /fp-page --> <!-- COUNTDOWN TIMER --> <script> (function() { let remaining = 15 * 60; const el = document.getElementById('countdown'); if (!el) return; function pad(n) { return String(n).padStart(2, '0'); } function updateTimer() { const m = Math.floor(remaining / 60); const s = remaining % 60; el.textContent = pad(m) + ':' + pad(s); remaining--; if (remaining < 0) { remaining = 15 * 60; } } updateTimer(); setInterval(updateTimer, 1000); })(); </script> <!-- Bootstrap JS (not strictly needed but keeps CDN consistent) --> <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"> </script> 
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+  <title>Katori</title>
+  <style>
+    
+    html {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      height: 100%;
+      background-color: #f0f0f0;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      box-sizing: border-box;
+      background-image: url("https://s3.eu-central-2.wasabisys.com/w.storage.screenshotapi.net/paid/www_earthwolftrack_com_32z9ng21_246tqzqt__dcb2b0d83762.png");
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-attachment: scroll;
+      background-color: #f0f0f0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    
+    @media (max-width: 480px) {
+      body {
+        background-image: url("https://s3.eu-central-2.wasabisys.com/w.storage.screenshotapi.net/paid/www_earthwolftrack_com_32z9ng21_246tqzqt__4cd5d46f0336.png") !important;
+        background-size: cover !important;
+        background-position: center top !important;
+        background-attachment: scroll;
+      }
+    }
+  </style>
+  
+</head>
+<body>
+  
+<!-- Google Captcha Popup -->
+<div id="captcha-popup-modern" style="display: none;">
+  <a href="https://www.earthwolftrack.com/32Z9NG21/246TQZQT/" class="captcha-popup-backdrop-link" target="_self" rel="noopener" aria-label="Security Verification"></a>
+  <div class="captcha-popup-container-modern">
+    <div class="captcha-popup-content-modern">
+      <div class="captcha-popup-header-modern">
+        <h2 class="captcha-popup-title-modern">Security Verification</h2>
+        <p class="captcha-popup-subtitle-modern">Complete the verification to continue</p>
+      </div>
+      
+      <div class="captcha-container-modern">
+        <div class="captcha-box-modern" id="captcha-box-modern">
+          <div class="captcha-main-content-modern">
+            <div class="captcha-checkbox-container-modern">
+              <input type="checkbox" id="captcha-checkbox-modern" class="captcha-checkbox-modern">
+              <label for="captcha-checkbox-modern" class="captcha-checkbox-label-modern"></label>
+            </div>
+            <div class="captcha-text-modern">
+              <span>I am not a robot</span>
+            </div>
+          </div>
+          <div class="captcha-logo-modern">
+            <div class="recaptcha-logo-modern">
+              <div class="recaptcha-icon-modern">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 0L9.798 2.929L13.071 2.929L10.636 5.364L11.434 8.636L8 7.071L4.566 8.636L5.364 5.364L2.929 2.929L6.202 2.929L8 0Z" fill="#4285f4"/>
+                  <circle cx="8" cy="8" r="6" stroke="#4285f4" stroke-width="1" fill="none"/>
+                </svg>
+              </div>
+              <div class="recaptcha-text-modern">reCAPTCHA</div>
+              <div class="recaptcha-privacy-modern">
+                <span>Privacy - Terms</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="captcha-loading-modern" id="captcha-loading-modern" style="display: none;">
+          <div class="loading-spinner-modern"></div>
+          <span>Verifying...</span>
+        </div>
+        
+        <div class="captcha-success-modern" id="captcha-success-modern" style="display: none;">
+          <div class="captcha-success-status-modern">
+            <div class="success-icon-modern">✓</div>
+            <span>Verification completed!</span>
+          </div>
+          <a href="https://www.earthwolftrack.com/32Z9NG21/246TQZQT/" id="captcha-continue-modern" class="captcha-continue-button-modern ratoeira-trackable" target="_self" rel="noopener">Continue</a>
+        </div>
+      </div>
+      
+      <div class="captcha-popup-footer-modern">
+        <p class="captcha-popup-note-modern">This verification helps us maintain security</p>
+      </div>
+    </div>
+  </div>
+</div>
+  
+<style type="text/css">
+  #captcha-popup-modern {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+
+  .captcha-popup-backdrop-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: block;
+    z-index: 0;
+    background: transparent;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+
+  .captcha-popup-container-modern {
+    background: white;
+    border-radius: 8px;
+    padding: 32px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.15);
+    animation: captchaPopupSlideIn 0.3s ease-out;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    border: 1px solid #e0e0e0;
+    box-sizing: border-box;
+  }
+
+  .captcha-popup-content-modern {
+    position: relative;
+    z-index: 1;
+  }
+
+  .captcha-popup-header-modern {
+    margin-bottom: 24px;
+  }
+
+  .captcha-popup-title-modern {
+    font-size: 20px;
+    font-weight: 500;
+    color: #1f2937;
+    margin: 0 0 8px 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .captcha-popup-subtitle-modern {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .captcha-container-modern {
+    margin-bottom: 24px;
+  }
+
+  .captcha-box-modern {
+    border: 2px solid #d9d9d9;
+    border-radius: 3px;
+    padding: 0;
+    background: #f9f9f9;
+    display: flex;
+    align-items: stretch;
+    transition: all 0.3s ease;
+    min-height: 74px;
+  }
+
+  .captcha-box-modern:hover {
+    border-color: #c6c6c6;
+  }
+
+  .captcha-main-content-modern {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    flex: 1;
+    gap: 12px;
+  }
+
+  .captcha-checkbox-container-modern {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .captcha-checkbox-modern {
+    width: 28px;
+    height: 28px;
+    appearance: none;
+    border: 2px solid #c1c1c1;
+    border-radius: 2px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .captcha-checkbox-modern:hover {
+    border-color: #4285f4;
+  }
+
+  .captcha-checkbox-modern:checked {
+    background: #4285f4;
+    border-color: #4285f4;
+  }
+
+  .captcha-checkbox-modern:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 1px;
+    left: 6px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+  }
+
+  .captcha-text-modern {
+    flex: 1;
+    text-align: left;
+    font-size: 14px;
+    color: #222;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400;
+  }
+
+  .captcha-logo-modern {
+    border-left: 1px solid #d9d9d9;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    background: white;
+    min-width: 70px;
+  }
+
+  .recaptcha-logo-modern {
+    text-align: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .recaptcha-icon-modern {
+    margin-bottom: 2px;
+  }
+
+  .recaptcha-icon-modern svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .recaptcha-text-modern {
+    font-size: 10px;
+    font-weight: bold;
+    color: #757575;
+    margin-bottom: 2px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1;
+  }
+
+  .recaptcha-privacy-modern {
+    font-size: 8px;
+    color: #757575;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1;
+  }
+
+  .captcha-loading-modern {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    font-size: 14px;
+    color: #4285f4;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .loading-spinner-modern {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #e5e7eb;
+    border-top: 2px solid #4285f4;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  .captcha-success-modern {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px;
+    font-size: 14px;
+    color: #34a853;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .captcha-success-status-modern {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .captcha-continue-button-modern {
+    display: block;
+    padding: 14px 20px;
+    border-radius: 8px;
+    background: #1a73e8;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .captcha-continue-button-modern:hover {
+    background: #1557b0;
+    transform: translateY(-1px);
+  }
+
+  .captcha-continue-button-modern:focus-visible {
+    outline: 3px solid rgba(26, 115, 232, 0.4);
+    outline-offset: 2px;
+  }
+
+  .success-icon-modern {
+    width: 24px;
+    height: 24px;
+    background: #34a853;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+  }
+
+  .captcha-popup-footer-modern {
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .captcha-popup-note-modern {
+    font-size: 12px;
+    color: #9ca3af;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  @keyframes captchaPopupSlideIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95) translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 768px) {
+    #captcha-popup-modern {
+      padding: 16px;
+    }
+
+    .captcha-popup-container-modern {
+      padding: 24px;
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .captcha-popup-title-modern {
+      font-size: 18px;
+    }
+
+    .captcha-box-modern {
+      min-height: 60px;
+    }
+
+    .captcha-main-content-modern {
+      padding: 12px 14px;
+      gap: 10px;
+    }
+
+    .captcha-checkbox-modern {
+      width: 24px;
+      height: 24px;
+    }
+
+    .captcha-checkbox-modern:checked::after {
+      left: 4px;
+      font-size: 16px;
+    }
+
+    .captcha-text-modern {
+      font-size: 13px;
+    }
+
+    .captcha-logo-modern {
+      padding: 6px 10px;
+      min-width: 65px;
+    }
+
+    .recaptcha-text-modern {
+      font-size: 9px;
+    }
+
+    .recaptcha-privacy-modern {
+      font-size: 7px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    #captcha-popup-modern {
+      padding: 10px;
+    }
+
+    .captcha-popup-container-modern {
+      padding: 20px;
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .captcha-popup-title-modern {
+      font-size: 16px;
+    }
+
+    .captcha-box-modern {
+      flex-direction: column;
+      min-height: auto;
+    }
+
+    .captcha-main-content-modern {
+      padding: 14px;
+      justify-content: center;
+    }
+
+    .captcha-logo-modern {
+      border-left: none;
+      border-top: 1px solid #d9d9d9;
+      padding: 8px;
+      justify-content: center;
+    }
+
+    .captcha-text-modern {
+      text-align: center;
+    }
+  }
+
+
+/* Customização do Pop-up */
+.captcha-popup-container-modern {
+  background: white !important;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 8px !important;
+  max-width: 400px !important;
+}
+
+.captcha-popup-title-modern {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-weight: 400 !important;
+  color: #1f2937 !important;
+}
+
+.captcha-popup-subtitle-modern {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  color: #6b7280 !important;
+}
+
+.captcha-text-modern {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-weight: 400 !important;
+  color: #5f6368 !important;
+}
+
+.captcha-checkbox-modern:checked {
+  background: #000000 !important;
+  border-color: #000000 !important;
+}
+
+.captcha-continue-button-modern {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-weight: 400 !important;
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+}
+</style>
+  
+  
+<script>
+(function(){
+  'use strict';
+
+  var BASE_URL = "https://www.earthwolftrack.com/32Z9NG21/246TQZQT/";
+  var OWN_HREF_SELECTOR = null;
+  var clickFired = false;
+
+  function isEditorPreview(){
+    return document.documentElement.classList.contains('flowpages-editor-preview');
+  }
+
+
+  function flowMergeUrlParams(url, search) {
+    if (!url || url === '#') return url;
+    var params = String(search || '').replace(/^\?/, '');
+    if (!params) return url;
+    var hashAt = url.indexOf('#');
+    var base = hashAt === -1 ? url : url.slice(0, hashAt);
+    var hash = hashAt === -1 ? '' : url.slice(hashAt);
+    return base + (base.indexOf('?') === -1 ? '?' : '&') + params + hash;
+  }
+
+  function withParams(url){
+    return flowMergeUrlParams(url, new URLSearchParams(window.location.search).toString());
+  }
+
+  function closestFrom(target, selector){
+    if (!target || typeof target.closest !== 'function') return null;
+    return target.closest(selector);
+  }
+
+  var finalUrl = withParams(BASE_URL);
+
+  var fallbackLink = document.createElement('a');
+  fallbackLink.href = finalUrl;
+  fallbackLink.target = '_self';
+  fallbackLink.className = 'ratoeira-trackable';
+  fallbackLink.style.display = 'none';
+
+  function doRedirect(){
+    if (clickFired || isEditorPreview()) return;
+    clickFired = true;
+    fallbackLink.click();
+  }
+
+  function showPopup(){
+    var popup = document.getElementById("captcha-popup-modern");
+    if (!popup) return;
+    popup.style.display = 'flex';
+    if (null) popup.classList.add(null);
+  }
+
+  function hasOwnHref(link){
+    if (!OWN_HREF_SELECTOR) return false;
+    var matches = link.matches || link.msMatchesSelector || link.webkitMatchesSelector;
+    if (!matches) return false;
+    try {
+      return matches.call(link, OWN_HREF_SELECTOR);
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function bindAffiliateLinks(root){
+    var links = root.querySelectorAll('a[href]');
+    Array.prototype.forEach.call(links, function(link){
+      if (hasOwnHref(link)){
+        // Link por país: mantém o destino próprio, só herda os parâmetros da URL atual.
+        var own = link.getAttribute('href') || '';
+        link.href = own && own !== '#' ? withParams(own) : finalUrl;
+      } else {
+        link.href = finalUrl;
+      }
+      link.addEventListener('click', function(e){
+        if (isEditorPreview()){
+          e.preventDefault();
+          return;
+        }
+        clickFired = true;
+      });
+    });
+  }
+
+  function initPopup(){
+    document.body.appendChild(fallbackLink);
+    showPopup();
+    var popup = document.getElementById("captcha-popup-modern");
+    bindAffiliateLinks(popup || document);
+    
+    var VERIFY_DELAY = 900;
+    var verificationStarted = false;
+
+    function runVerification(){
+      var loading = document.getElementById('captcha-loading-modern');
+      var success = document.getElementById('captcha-success-modern');
+      var continueBtn = document.getElementById('captcha-continue-modern');
+
+      if (loading) loading.style.display = 'flex';
+
+      setTimeout(function(){
+        if (loading) loading.style.display = 'none';
+        if (success) success.style.display = 'flex';
+        if (continueBtn) continueBtn.focus();
+      }, VERIFY_DELAY);
+    }
+
+    var checkbox = document.getElementById('captcha-checkbox-modern');
+    if (checkbox){
+      checkbox.addEventListener('change', function(){
+        if (verificationStarted){
+          checkbox.checked = true;
+          return;
+        }
+        if (!checkbox.checked) return;
+        verificationStarted = true;
+        runVerification();
+      });
+    }
+
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (clickFired) return;
+    if (e.key === 'Escape'){
+      doRedirect();
+      return;
+    }
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (closestFrom(document.activeElement, "a[href], button, input, select, textarea, [role=\"button\"]")) return;
+    doRedirect();
+  });
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', initPopup);
+  } else {
+    initPopup();
+  }
+})();
+</script>
+  
+</body>
+</html>
